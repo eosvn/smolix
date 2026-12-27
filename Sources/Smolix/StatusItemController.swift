@@ -29,7 +29,8 @@ final class StatusItemController: NSObject, NSMenuDelegate {
             let image = NSImage(systemSymbolName: "computermouse", accessibilityDescription: "Smolix")
             image?.isTemplate = true
             button.image = image
-            button.toolTip = "Smolix"
+            // No toolTip: macOS can leave a status item's tooltip stranded on screen, away
+            // from the icon, long after the pointer has gone.
         }
         statusItem.menu = buildMenu()
 
